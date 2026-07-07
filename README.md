@@ -161,15 +161,18 @@ The first push to `main` with no pending changesets publishes the current
 version of each package directly. Continuous **alpha** prereleases are available
 via `pnpm changeset pre enter alpha`.
 
-Publishing normally uses npm **Trusted Publishing** (OIDC, via the workflow's
-`id-token: write` permission) with provenance — no long-lived token. The one
-exception: a **brand-new package's first publish** can't use OIDC, because a
-trusted publisher can only be linked to a package that already exists on npm. So
-the first release of a new package (e.g. `@retro-antlitz-kartei/scene`) needs an
-`NPM_TOKEN` repository secret — an npm automation token with publish rights to
-the `@retro-antlitz-kartei` scope. After that first publish, add the trusted
-publisher for the package on npmjs; the token can then be removed again
-(`NODE_AUTH_TOKEN` in `release.yml`).
+Publishing uses npm **Trusted Publishing** (OIDC, via the workflow's
+`id-token: write` permission) with provenance — no long-lived token. Every
+published package is linked as a trusted publisher on npmjs, so `release.yml`
+needs no `NPM_TOKEN`.
+
+The one exception is a **brand-new package's first publish**: OIDC can't be used
+until the package exists on npm, so a new package must be published once with an
+`NPM_TOKEN` secret (an npm automation token with publish rights to the
+`@retro-antlitz-kartei` scope) — temporarily add `NODE_AUTH_TOKEN:
+${{ secrets.NPM_TOKEN }}` to the `changesets/action` step. After that first
+publish, add the trusted publisher for the package on npmjs and drop the token
+line again.
 
 CI (build · typecheck · test) runs on every push and PR.
 
