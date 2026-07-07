@@ -43,6 +43,8 @@ export interface AvatarEditorProps {
   showCode?: boolean;
   /** Show the seed input. Default `true`. */
   showSeed?: boolean;
+  /** Show the built-in "🎲 RANDOM" button. Default `true`. */
+  showRandom?: boolean;
   /** When set, renders a "✨ MAGIC" button next to RANDOM (e.g. to open an AI prompt modal). */
   onMagic?: () => void;
   /** Inject the pixel web fonts (Press Start 2P + VT323) into `<head>`. Default `true`. */
@@ -122,6 +124,7 @@ export function AvatarEditor(props: AvatarEditorProps): React.ReactElement {
     showCombat = true,
     showCode = true,
     showSeed = true,
+    showRandom = true,
     onMagic,
     loadFonts = true,
     className,
@@ -590,7 +593,7 @@ export function AvatarEditor(props: AvatarEditorProps): React.ReactElement {
               </div>
             </div>
 
-            <div style={dividerStyle} />
+            {(onMagic || showRandom) && <div style={dividerStyle} />}
 
             <div style={{ display: "flex", gap: "8px", marginTop: "2px" }}>
               {onMagic && (
@@ -612,23 +615,25 @@ export function AvatarEditor(props: AvatarEditorProps): React.ReactElement {
                   &#10024; MAGIC
                 </button>
               )}
-              <button
-                onClick={onRandom}
-                style={{
-                  fontFamily: t.mono,
-                  fontSize: "10px",
-                  letterSpacing: "1px",
-                  cursor: "pointer",
-                  padding: "12px",
-                  borderRadius: t.paper ? "3px" : "9px",
-                  border: "3px solid " + t.title,
-                  background: t.accent,
-                  color: "#10131c",
-                  flex: 1,
-                }}
-              >
-                &#127922; RANDOM
-              </button>
+              {showRandom && (
+                <button
+                  onClick={onRandom}
+                  style={{
+                    fontFamily: t.mono,
+                    fontSize: "10px",
+                    letterSpacing: "1px",
+                    cursor: "pointer",
+                    padding: "12px",
+                    borderRadius: t.paper ? "3px" : "9px",
+                    border: "3px solid " + t.title,
+                    background: t.accent,
+                    color: "#10131c",
+                    flex: 1,
+                  }}
+                >
+                  &#127922; RANDOM
+                </button>
+              )}
             </div>
           </div>
         </div>

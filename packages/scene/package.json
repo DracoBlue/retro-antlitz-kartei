@@ -1,0 +1,42 @@
+{
+  "name": "@retro-antlitz-kartei/scene",
+  "version": "0.0.0",
+  "description": "Talking-head video scenes for retro-antlitz-kartei avatars — dialogue timeline, visemes, karaoke captions, rendered on canvas and recorded in the browser.",
+  "license": "MIT",
+  "author": "DracoBlue",
+  "homepage": "https://github.com/DracoBlue/retro-antlitz-kartei/tree/main/packages/scene#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DracoBlue/retro-antlitz-kartei.git",
+    "directory": "packages/scene"
+  },
+  "keywords": ["avatar", "pixel-art", "video", "canvas", "dialogue", "captions", "retro"],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@retro-antlitz-kartei/generator": "workspace:^"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

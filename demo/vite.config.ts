@@ -6,4 +6,13 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   base: "./",
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      // Multi-page: the editor (index) and the talking-head scene demo.
+      input: {
+        main: "index.html",
+        scene: "scene.html",
+      },
+    },
+  },
 });

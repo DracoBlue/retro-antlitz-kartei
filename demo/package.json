@@ -12,6 +12,7 @@
     "@retro-antlitz-kartei/animate": "workspace:^",
     "@retro-antlitz-kartei/generator": "workspace:^",
     "@retro-antlitz-kartei/react-editor": "workspace:^",
+    "@retro-antlitz-kartei/scene": "workspace:^",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
