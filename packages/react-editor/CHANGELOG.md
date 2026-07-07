@@ -1,5 +1,13 @@
 # @retro-antlitz-kartei/react-editor
 
+## 0.3.0
+
+### Minor Changes
+
+- 573b746: Add a `showRandom` prop to `<AvatarEditor>` (default `true`) to hide the built-in
+  "🎲 RANDOM" button — e.g. when a host app provides its own randomise control. The
+  divider above the MAGIC/RANDOM row is omitted when neither button is shown.
+
 ## 0.2.1
 
 ### Patch Changes

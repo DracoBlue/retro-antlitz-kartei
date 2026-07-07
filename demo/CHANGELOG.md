@@ -1,5 +1,14 @@
 # @retro-antlitz-kartei/demo
 
+## 0.0.3
+
+### Patch Changes
+
+- Updated dependencies [573b746]
+- Updated dependencies [573b746]
+  - @retro-antlitz-kartei/react-editor@0.3.0
+  - @retro-antlitz-kartei/scene@0.1.0
+
 ## 0.0.2
 
 ### Patch Changes
