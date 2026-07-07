@@ -26,6 +26,7 @@ and scaled with crisp nearest-neighbour pixels.
 | [`@retro-antlitz-kartei/generator`](packages/generator) | Framework-free core. Compose a sprite, render to canvas, encode/decode shareable codes, seed-based generation. |
 | [`@retro-antlitz-kartei/animate`](packages/animate) | Combat-arena pose animation (idle, walk, attack, block, hit, win) over a generated sprite. |
 | [`@retro-antlitz-kartei/react-editor`](packages/react-editor) | React `<AvatarEditor>` and `<AvatarPreview>` components — three retro themes, part cyclers, swatches, code box, seed input, combat modal. |
+| [`@retro-antlitz-kartei/scene`](packages/scene) | Talking-head video scenes: two avatars converse on a 9:16 canvas — dialogue timeline, visemes, karaoke captions, close-ups, entrances, prop layers — played with browser TTS or recorded to webm. |
 
 All packages are **MIT licensed** and ship ESM + CJS builds with type
 definitions.
@@ -111,6 +112,38 @@ AI code lives in the demo, so the published packages stay dependency-free.
 Chrome-only; enable `chrome://flags/#prompt-api-for-gemini-nano` and let the
 model download.
 
+### Scene Studio
+
+The same demo app ships a second page, **[`scene.html`](demo/scene.html)** — a
+studio for short 9:16 talking-head videos built on
+[`@retro-antlitz-kartei/scene`](packages/scene). Two avatars face each other on
+a canvas and speak a dialogue: per-line camera framing (`wide` / `front` /
+close-up, with the backdrop pushing in on the character who's on screen),
+karaoke word highlighting driven by browser speech boundaries, viseme mouths,
+entrances/exits and prop overlays (vignette, sparkles, a `● LIVE` badge).
+
+- **Design the cast** with the embedded `<AvatarEditor>` (or the ✨ magic modal),
+  live-previewed on stage with autosave and full undo/redo.
+- **Script from one sentence** — a ✨ modal turns a premise into the dialogue
+  *and* both characters via the on-device Prompt API, in a language you pick.
+- **Voices** come from the browser; each character gets a distinct one (quality
+  voices preferred over novelty ones), selectable and audition-able per character.
+- **Backgrounds**: colour, preset, an uploaded image, or AI-generated backdrops.
+- **Share** the whole studio state as a `#config=<base64>` link; **Play** with
+  spoken audio or **Record** the canvas to a webm.
+
+```ts
+import { duo, playScene, recordScene } from "@retro-antlitz-kartei/scene";
+import { configFromSeed } from "@retro-antlitz-kartei/generator";
+
+const scene = duo(configFromSeed("Ada"), configFromSeed("Bo"), [
+  { who: "left", text: "Have you seen the new avatar thing?" },
+  { who: "right", text: "Totally! So retro.", shot: { closeup: "right" } },
+]);
+playScene(canvas, scene, { loop: true });     // preview loop
+// const blob = await recordScene(canvas, scene); // → webm Blob
+```
+
 ## Releasing
 
 Versioning and publishing are automated with
@@ -125,11 +158,18 @@ Versioning and publishing are automated with
 3. Merging that PR publishes the bumped packages to npm.
 
 The first push to `main` with no pending changesets publishes the current
-`0.1.0` of each package directly. Continuous **alpha** prereleases are available
+version of each package directly. Continuous **alpha** prereleases are available
 via `pnpm changeset pre enter alpha`.
 
-Requires an `NPM_TOKEN` repository secret (an npm automation token with publish
-rights to the `@retro-antlitz-kartei` scope).
+Publishing normally uses npm **Trusted Publishing** (OIDC, via the workflow's
+`id-token: write` permission) with provenance — no long-lived token. The one
+exception: a **brand-new package's first publish** can't use OIDC, because a
+trusted publisher can only be linked to a package that already exists on npm. So
+the first release of a new package (e.g. `@retro-antlitz-kartei/scene`) needs an
+`NPM_TOKEN` repository secret — an npm automation token with publish rights to
+the `@retro-antlitz-kartei` scope. After that first publish, add the trusted
+publisher for the package on npmjs; the token can then be removed again
+(`NODE_AUTH_TOKEN` in `release.yml`).
 
 CI (build · typecheck · test) runs on every push and PR.
 

@@ -1,0 +1,13 @@
+---
+image: studio.png
+tool: agy
+cli: "agy -p \"<prompt>\" --dangerously-skip-permissions"
+generator: Gemini (image generation via agy CLI)
+generated: 2026-07-07
+size: 768x1376
+aspect: "9:16"
+purpose: Scene Studio background preset "🎙️ studio"
+---
+Generate one image: a warm cozy podcast studio at night, soft neon accent
+lights, acoustic foam wall, no people, no text, vertical 9:16 composition,
+slightly out of focus so foreground characters pop.

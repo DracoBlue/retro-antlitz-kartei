@@ -1,0 +1,13 @@
+---
+image: arcade.png
+tool: agy
+cli: "agy -p \"<prompt>\" --dangerously-skip-permissions"
+generator: Gemini (image generation via agy CLI)
+generated: 2026-07-07
+size: 768x1376
+aspect: "9:16"
+purpose: Scene Studio background preset "🎮 arcade"
+---
+Generate one image: a moody retro arcade interior at night, neon signs, empty,
+no people, no text, vertical 9:16 composition, muted so foreground characters
+pop.

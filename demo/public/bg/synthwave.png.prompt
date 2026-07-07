@@ -1,0 +1,13 @@
+---
+image: synthwave.png
+tool: agy
+cli: "agy -p \"<prompt>\" --dangerously-skip-permissions"
+generator: Gemini (image generation via agy CLI)
+generated: 2026-07-07
+size: 768x1376
+aspect: "9:16"
+purpose: Scene Studio background preset "🌅 synthwave"
+---
+Generate one image: a synthwave sunset with a glowing grid floor and distant
+neon mountains, retro 80s, no people, no text, vertical 9:16 composition, dark
+enough that foreground characters pop.
